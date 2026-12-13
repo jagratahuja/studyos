@@ -1,114 +1,47 @@
 # StudyOS
 
-StudyOS is a personal **study analytics dashboard** designed to help students understand **how efficiently they study**, not just **how long they study**.
+StudyOS is a personal study log and analytics dashboard. It tracks time, planned work and self-reported focus so you can review how a study session went.
 
-Instead of focusing only on hours spent studying, StudyOS analyzes study sessions using metrics such as **focus level, task completion, and study duration** to generate meaningful productivity insights.
+[Open the hosted dashboard](https://studyos-jagratahuja.vercel.app/)
 
-The goal of the system is to help students answer a better question:
+## What it does
 
-> **How effective was my study today?**
+- Start a timed session with pause and resume controls, or enter a completed session manually.
+- Record a subject, focus rating, and planned and completed tasks.
+- Review time and session totals, subject and focus breakdowns, and filterable session history.
+- Manage the subject list and remove logged sessions.
 
-**Live Website:**  
-https://studyos-jagratahuja.vercel.app/
+## Architecture
 
----
+| Layer | Implementation |
+| --- | --- |
+| App | Next.js App Router, React, TypeScript and Tailwind CSS |
+| Analytics | Recharts for charts, with aggregates calculated from stored sessions |
+| Data | Supabase browser and server clients backed by PostgreSQL |
+| Schema | [SQL setup script](scripts/001_create_tables.sql) for subjects, study sessions and starter subjects |
 
-## Features
+Server pages read session and subject data. Client screens submit entries or update subjects through Supabase. The study form computes efficiency as the rounded percentage of planned tasks completed, or zero when no tasks are planned. That score is a task-completion measure.
 
-StudyOS Version 1 includes:
+## Run locally
 
-- Study session tracking
-- Timer-based study logging
-- Manual session entry
-- Subject management
-- Study analytics dashboard
-- Session history with editing
-- Productivity metrics and visual charts
+Use Node.js 20.9 or later, pnpm and a Supabase project for development. Run the [schema script](scripts/001_create_tables.sql) in that project's SQL editor. Create `.env.local` in the repository root with your project's URL and browser-safe anon key.
 
-These features allow users to track their study habits and visualize their learning patterns over time.
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-public-anon-key
+```
 
----
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-## Dashboard Overview
+Open `http://localhost:3000`. Use the Study page to log an entry, then review it in History or Analytics. Run `pnpm build` to build the app.
 
-The application is organized as a productivity dashboard with the following sections.
+## Status and limitations
 
-### Dashboard
+StudyOS is a personal-use prototype. The repository schema has no per-user ownership fields or row-level access policies. Use disposable data and your own development project until authenticated ownership and access policies are in place. Focus scores are self-reported. The dashboard derives duration from saved start and end times, which can include pauses.
 
-Displays study summaries including:
+## Author and license
 
-- Daily study time
-- Weekly study progress
-- Session counts
-- Active subjects
-
-### Study Session
-
-Allows users to:
-
-- Start a **live study session timer**
-- Manually log completed study sessions
-
-### Analytics
-
-Visualizes study behavior using charts such as:
-
-- Study time trends
-- Subject distribution
-- Productivity patterns
-
-### History
-
-Displays a record of past study sessions with options to:
-
-- Filter sessions by subject
-- Edit logged sessions
-
-### Settings
-
-Allows users to create and manage study subjects.
-
----
-
-## Technology Stack
-
-StudyOS is built using modern web technologies:
-
-- **Frontend:** Next.js / React
-- **Backend:** Supabase PostgreSQL
-- **Charts:** Recharts
-- **Deployment:** Vercel
-
----
-
-## Project Philosophy
-
-Many students work extremely hard but struggle to measure whether their study methods are actually effective.
-
-StudyOS converts study sessions into measurable data so that students can better understand their productivity patterns and improve their study efficiency.
-
-The system is designed to promote **smarter studying, not just longer studying**.
-
----
-
-## Future Development
-
-Planned improvements for future versions include:
-
-- AI-generated study insights
-- Productivity pattern detection
-- Study streak tracking
-- Burnout detection
-- Personalized study recommendations
-
----
-
-## License
-
-This project is licensed under the **MIT License**.
-
----
-
-## Author
-
-**Jagrat Ahuja**
+Jagrat Ahuja. The app uses Supabase, Recharts and third-party UI primitives. [MIT license](LICENSE).
